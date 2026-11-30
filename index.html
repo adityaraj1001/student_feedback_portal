@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Feedback Portal</title>
+</head>
+<body>
+    <h2>Student Feedback Portal</h2>
+
+    <form id="feedbackForm">
+        <label>Rating:</label>
+        <select id="rating">
+            <option value="">Select Rating</option>
+            <option value="1">1 Star</option>
+            <option value="2">2 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="5">5 Stars</option>
+        </select>
+
+        <br><br>
+        <label>Feedback:</label>
+        <textarea id="comments"></textarea>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        document.getElementById("feedbackForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const rating = document.getElementById("rating").value;
+            const message = document.getElementById("message");
+
+            if (!rating) {
+                message.textContent =
+                    "Please select a rating before submitting.";
+                return;
+            }
+
+            message.textContent =
+                "Feedback submitted successfully.";
+
+            this.reset();
+        });
+    </script>
+</body>
+</html>
