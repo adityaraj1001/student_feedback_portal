@@ -1,52 +1,163 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Feedback Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #263c60;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        .success {
+            color: #15803d;
+        }
+    </style>
 </head>
+
 <body>
-    <h2>Student Feedback Portal</h2>
 
-    <form id="feedbackForm">
-        <label>Rating:</label>
-        <select id="rating">
-            <option value="">Select Rating</option>
-            <option value="1">1 Star</option>
-            <option value="2">2 Stars</option>
-            <option value="3">3 Stars</option>
-            <option value="4">4 Stars</option>
-            <option value="5">5 Stars</option>
-        </select>
+    <div class="container">
 
-        <br><br>
-        <label>Feedback:</label>
-        <textarea id="comments"></textarea>
+        <h2>Student Feedback Portal</h2>
 
-        <br><br>
-        <button type="submit">Submit</button>
-    </form>
+        <form id="feedbackForm">
 
-    <p id="message"></p>
+            <label for="rating">Rating:</label>
+
+            <select id="rating">
+                <option value="">Select Rating</option>
+                <option value="1">1 Star</option>
+                <option value="2">2 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="5">5 Stars</option>
+            </select>
+
+            <label for="comments">Feedback:</label>
+
+            <textarea
+                id="comments"
+                placeholder="Enter your feedback here..."
+            ></textarea>
+
+            <button type="submit">Submit Feedback</button>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </div>
 
     <script>
-        document.getElementById("feedbackForm")
-        .addEventListener("submit", function(event) {
+        const form = document.getElementById("feedbackForm");
+
+        form.addEventListener("submit", function(event) {
+
             event.preventDefault();
 
             const rating = document.getElementById("rating").value;
+            const comments = document.getElementById("comments").value.trim();
             const message = document.getElementById("message");
 
-            if (!rating) {
+            // Validate rating
+            if (rating === "") {
                 message.textContent =
                     "Please select a rating before submitting.";
+
+                message.className = "error";
                 return;
             }
 
-            message.textContent =
-                "Feedback submitted successfully.";
+            // Validate feedback
+            if (comments === "") {
+                message.textContent =
+                    "Please enter your feedback before submitting.";
 
-            this.reset();
+                message.className = "error";
+                return;
+            }
+
+            // Show success message
+            message.textContent =
+                "Your feedback has been submitted successfully!";
+
+            message.className = "success";
+
+            // Clear the form
+            form.reset();
+
         });
     </script>
+
 </body>
 </html>
